@@ -26,9 +26,16 @@ def compute_jaccard_similarity(a: str, b: str) -> float:
     a_content = read_file(a).splitlines()
     b_content = read_file(b).splitlines()
 
-    # TODO: Implement the rest of this function
+    a_set = set(a_content)
+    b_set = set(b_content)
 
-    return 0
+    union = a_set | b_set
+    intersection = a_set & b_set
+
+    if not union:
+        return 1.0
+
+    return len(intersection) / len(union)
 
 def visualise_dot_plot(a: str, b: str) -> str:
     a_content = read_file(a).splitlines()
@@ -77,6 +84,19 @@ def visualise_dot_plot(a: str, b: str) -> str:
     '''
 
     plot += '\t'
+    for i in range(len(a_content)):
+        plot += f'x{i}\t'
+    plot += '\n'
+
+    for j in range(len(b_content)):
+        plot += f'y{j}\t'
+        for i in range(len(a_content)):
+            if a_content[i] == b_content[j]:
+                plot += '*\t'
+            else:
+                plot += ' \t'
+        plot += '\n'
+
     plot += '-' * 80
 
     return plot.strip()
